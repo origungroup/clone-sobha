@@ -1,0 +1,242 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex">
+  <meta name="theme-color" content="#1a1919">
+  <title>A Coleção · Estudo de interface</title>
+  <link rel="stylesheet" href="/src/style.css">
+</head>
+<body>
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+    <symbol id="mark" viewBox="0 0 60 30">
+      <path d="M2 15C2 6 10 1 19 1c-7 3-10 8-10 14s3 11 10 14C10 29 2 24 2 15Z"/>
+      <path d="M58 15c0 9-8 14-17 14 7-3 10-8 10-14S48 4 41 1c9 0 17 5 17 14Z"/>
+      <path d="M17 22C25 22 27 3 43 4 34 8 32 26 17 22Z"/>
+    </symbol>
+    <symbol id="quote" viewBox="0 0 47 40"><path d="M20 3C10 8 7 15 7 20a10 10 0 1 1-6 9C1 15 8 5 19 0ZM46 3c-10 5-13 12-13 17a10 10 0 1 1-6 9C27 15 34 5 45 0Z"/></symbol>
+  </svg>
+
+  <div class="preloader" aria-hidden="true">
+    <div class="preloader__mark"><svg><use href="#mark"/></svg><svg class="fill"><use href="#mark"/></svg></div>
+    <i class="preloader__bar"></i><span class="preloader__num">0</span>
+  </div>
+
+  <header class="header" data-theme="dark">
+    <button class="header__menu" aria-expanded="false" aria-controls="menu"><i></i><span>Menu</span></button>
+    <a class="header__logo" href="#top" aria-label="Voltar ao início">
+      <span class="word">A Coleção<small>Residências</small></span>
+      <svg class="sym" aria-hidden="true"><use href="#mark"/></svg>
+    </a>
+    <a class="header__map" href="#locations">Mapa</a>
+  </header>
+
+  <div class="menu" id="menu" inert>
+    <canvas class="bg" data-ribbon="menu"></canvas>
+    <nav aria-label="Capítulos">
+      <a href="#about"><small>Capítulo 1</small>Sobre</a>
+      <a href="#collection"><small>Capítulo 2</small>Coleção</a>
+      <a href="#tenets"><small>Capítulo 3</small>Princípios</a>
+      <a href="#selection"><small>Capítulo 4</small>Seleção</a>
+      <a href="#locations"><small>Capítulo 5</small>Lugares</a>
+      <a href="#the-idea"><small>Capítulo 6</small>A ideia</a>
+    </nav>
+  </div>
+
+  <main id="top">
+    <div class="under">
+      <section class="hero" data-theme="dark">
+        <canvas class="bg" data-ribbon="hero"></canvas>
+        <h1 class="hero__title"><span class="script" data-chars>O gesto</span><span class="h1" data-chars>do essencial</span></h1>
+        <a class="hero__down" href="#about" aria-label="Rolar para a próxima seção"><svg viewBox="0 0 14 14"><path d="M7 1v12M2 8l5 5 5-5"/></svg></a>
+        <a class="mapcard" href="#locations"><svg viewBox="430 170 480 286" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><use href="#coast"/></svg><b class="h3">Mapa</b><span class="small">Abrir<br>o mapa</span></a>
+      </section>
+
+      <section class="about light" id="about" data-theme="light">
+        <p class="small center" data-lines>Uma seleção pequena<br>e cuidadosa</p>
+        <h2 class="h2 center about__h" data-chars>de casas feitas<br>para durar</h2>
+        <div class="trio" data-pin>
+          <div class="trio__stage">
+            <figure class="trio__side l"><img src="/media/living.webp" alt="Sala de pé-direito duplo com luz do mar"></figure>
+            <figure class="trio__main"><img src="/media/hall.webp" alt="Salão de jantar com teto abobadado"></figure>
+            <figure class="trio__side r"><img src="/media/dining.webp" alt="Sala de jantar voltada para o jardim"></figure>
+          </div>
+        </div>
+        <div class="lux">
+          <p class="h1 lux__t" data-lines>Há casas que<br>se visitam e casas<br>que se <span class="script">habitam</span><br>por inteiro</p>
+          <figure class="lux__r" data-par><img src="/media/salon.webp" alt="Salão alto com painéis de ônix"></figure>
+          <figure class="lux__l" data-par><img src="/media/grass.webp" alt="Detalhe de mesa com flores e capim"></figure>
+        </div>
+      </section>
+    </div>
+
+    <section class="merit dark" data-theme="dark">
+      <div class="merit__bg" data-slide><video data-video="top" poster="/media/top.webp" muted loop playsinline preload="none"></video></div>
+      <div class="merit__c" data-slide="-1"><h2 class="h2 center">Um lugar<br>merecido</h2></div>
+    </section>
+
+    <section class="sens black" data-theme="dark">
+      <canvas class="bg" data-ribbon="still"></canvas>
+      <h2 class="h1 grey sens__t" data-lines>A sensação<br>chega antes<br>da palavra.<br>O resto é<br>silêncio</h2>
+      <div class="sens__row">
+        <figure data-par><img src="/media/penthouse.webp" alt="Sala alta com vista para o mar"></figure>
+        <p data-lines>Luz, proporção<br>e matéria. Três decisões<br>que se percebem<br>sem explicação.</p>
+      </div>
+    </section>
+
+    <section class="sublime dark" id="sublime" data-theme="dark">
+      <canvas class="bg" data-ribbon="veil"></canvas>
+      <p class="script center" data-chars>essencial</p>
+    </section>
+
+    <section class="worlds black" id="collection" data-theme="dark">
+      <p class="center worlds__intro" data-lines>Três maneiras de morar, reunidas por um mesmo cuidado.<br>Cada uma responde a um terreno, a uma luz<br>e a um ritmo de vida.</p>
+      <div class="worlds__pin" data-pin>
+        <div class="worlds__stage">
+          <canvas class="bg"></canvas>
+          <h2 class="worlds__title"><span class="script">Os três</span><span class="h0">mundos</span></h2>
+          <div class="worlds__hud">
+            <svg class="ring" viewBox="0 0 120 120"><circle cx="60" cy="60" r="59"/><circle class="p" cx="60" cy="60" r="59" pathLength="1"/></svg><b>1</b>
+            <p class="h3 center">A Coleção<br>Residências</p>
+          </div>
+          <div class="worlds__names h0" aria-hidden="true"><span>Casas</span><span>Mansões</span><span>Coberturas</span></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="tenets" id="tenets" data-theme="light">
+      <div class="tenets__pin" data-pin>
+        <div class="tenets__stage">
+          <img class="tenets__bg" src="/media/atrium.webp" alt="Átrio de mármore com lustre central">
+          <div class="card">
+            <h2 class="card__t">Princípios</h2>
+            <p class="card__p">Seis ideias orientam cada projeto da coleção. Elas aparecem na planta, no material e na forma como o dia acontece dentro de casa.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="rail light" data-theme="light">
+      <div class="rail__pin" data-pin>
+        <div class="rail__stage"><div class="rail__track">
+
+          <article class="it" style="--iw:1440">
+            <figure class="a" style="--x:300;--y:210;--w:720;--h:480"><video data-video="villa1" poster="/media/villa1.webp" muted loop playsinline preload="none"></video><span class="t dup" aria-hidden="true"><span class="script">Grandes</span><span class="h1 in">espaços</span></span></figure>
+            <h3 class="a t" style="--x:76;--y:150"><span class="script grey">Grandes</span><span class="h1 in">espaços</span></h3>
+            <p class="a" style="--x:1050;--y:470;--w:170">O espaço é a primeira forma de conforto. Salas altas, passagens largas e janelas que enquadram a paisagem dão ao corpo tempo para chegar.</p>
+          </article>
+          <figure class="it full" style="--iw:1385" data-hpar><img src="/media/bedroom.webp" alt="Suíte com vista para a costa"></figure>
+
+          <article class="it" style="--iw:960">
+            <h3 class="a t c" style="--x:240;--y:190;--w:480"><span class="script grey">Vistas</span><span class="h1">abertas</span></h3>
+            <p class="a c" style="--x:265;--y:465;--w:430">O horizonte entra na planta como mais um ambiente,<br>presente da manhã à noite.</p>
+            <figure class="a" style="--x:240;--y:552;--w:480;--h:288" data-hpar><img src="/media/terrace.webp" alt="Terraço com piscina e horizonte"></figure>
+          </article>
+          <figure class="it full" style="--iw:831" data-hpar><img src="/media/closet.webp" alt="Closet iluminado ao anoitecer"></figure>
+
+          <article class="it" style="--iw:1560">
+            <figure class="a" style="--x:360;--y:180;--w:264;--h:359"><video data-video="greens" poster="/media/greens.webp" muted loop playsinline preload="none"></video></figure>
+            <figure class="a" style="--x:634;--y:180;--w:264;--h:359"><video data-video="candle" poster="/media/candle.webp" muted loop playsinline preload="none"></video></figure>
+            <figure class="a" style="--x:907;--y:180;--w:264;--h:359" data-hpar><img src="/media/grass.webp" alt="Capim e flores brancas"></figure>
+            <p class="a" style="--x:1200;--y:180;--w:170">O acabamento se mede de perto: no encontro de duas pedras, no peso de uma porta, no som do piso.</p>
+            <h3 class="a t c" style="--x:30;--y:690;--w:1440"><span class="script grey in2">Cuidado</span><span class="h1 in">em cada detalhe</span></h3>
+          </article>
+          <figure class="it full" style="--iw:1385" data-hpar><img src="/media/pool.webp" alt="Piscina sob pergolado de madeira"></figure>
+
+          <article class="it" style="--iw:2010">
+            <p class="a h3" style="--x:120;--y:150;--w:330">O que costuma ficar longe fica perto: nadar, treinar, ver um filme, receber os amigos sem sair de casa.</p>
+            <figure class="a" style="--x:570;--y:150;--w:595;--h:436" data-hpar><img src="/media/cinema.webp" alt="Sala de cinema privativa"></figure>
+            <figure class="a" style="--x:1175;--y:150;--w:595;--h:436" data-hpar><img src="/media/gym.webp" alt="Academia privativa"></figure>
+            <h3 class="a t c" style="--x:570;--y:530;--w:1200"><span class="script grey">Lazer</span><span class="h1">dentro de casa</span></h3>
+          </article>
+          <figure class="it full" style="--iw:831" data-hpar><img src="/media/plate.webp" alt="Prato servido em cerâmica escura"></figure>
+
+          <article class="it" style="--iw:1320">
+            <figure class="a" style="--x:240;--y:180;--w:240;--h:239" data-hpar><img src="/media/wine.webp" alt="Espumante servido em taça"></figure>
+            <figure class="a" style="--x:960;--y:80;--w:240;--h:239" data-hpar><img src="/media/valet.webp" alt="Porta de carro sendo aberta"></figure>
+            <figure class="a" style="--x:600;--y:542;--w:240;--h:329" data-hpar><img src="/media/candle.webp" alt="Velas acesas sobre mármore"></figure>
+            <h3 class="a t c" style="--x:360;--y:370;--w:600"><span class="script grey">Serviço</span><span class="h1">discreto</span></h3>
+            <p class="a" style="--x:30;--y:733;--w:170">Alguém já pensou nisso antes de você pedir. O melhor serviço quase não se vê.</p>
+          </article>
+          <article class="it full" style="--iw:1365">
+            <video data-video="sunset" poster="/media/sunset.webp" muted loop playsinline preload="none"></video>
+            <h3 class="t c over white"><span class="script">Tempo</span><span class="h1">a sós</span></h3>
+          </article>
+
+          <article class="it" style="--iw:1410">
+            <p class="a h3" style="--x:120;--y:210;--w:330">Estar a sós também é um projeto. Cada casa guarda um lugar onde o dia diminui de volume.</p>
+            <div class="a reel" style="--x:570;--y:0;--w:720;--h:900"><div>
+              <img src="/media/terrace.webp" alt="Terraço voltado para o mar"><img src="/media/petals.webp" alt="Sala com cascata de vidro"><img src="/media/penthouse.webp" alt="Sala com vista panorâmica">
+            </div></div>
+          </article>
+          <article class="it full last" style="--iw:1440">
+            <video data-video="dusk" poster="/media/dusk.webp" muted loop playsinline preload="none"></video>
+            <h3 class="t c mid white"><span class="script">Acima</span><span class="h1">do horizonte</span></h3>
+            <p class="foot white">Onde a cidade termina e a noite começa.</p>
+          </article>
+        </div></div>
+      </div>
+    </section>
+
+    <section class="select dark" id="selection" data-theme="dark">
+      <div class="select__stage"><canvas class="bg"></canvas>
+        <div class="select__t"><h2 class="script" data-chars>Escolhidas</h2><p class="small center half">Poucas o bastante<br>para contar nos dedos</p></div>
+      </div>
+      <div class="select__texts">
+        <p class="h3 half" data-lines>Cada casa passa<br>por uma pergunta<br>simples: alguém<br>gostaria de<br>envelhecer aqui?<br>Só ficam as que<br>respondem sim</p>
+        <p class="h3 half" data-lines>O resultado é<br>uma coleção curta,<br>feita para quem<br>prefere ficar<br>a colecionar</p>
+      </div>
+    </section>
+
+    <section class="loc black" id="locations" data-theme="dark">
+      <div class="loc__pin" data-pin>
+        <div class="loc__stage">
+          <svg class="loc__map" viewBox="0 0 1440 900" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Mapa ilustrativo de um litoral fictício">
+            <defs><g id="coast"></g></defs>
+            <g class="loc__cam"><use href="#coast"/><g class="loc__labels"></g><g class="loc__pinmark"><circle r="30"/><circle class="d" r="2.5"/></g></g>
+          </svg>
+          <h2 class="loc__title"><span class="script">Nossos</span><span class="h0">lugares</span></h2>
+          <div class="loc__card">
+            <div class="loc__slides"></div><div class="loc__bars"><i></i><i></i><i></i><i></i></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="idea light" id="the-idea" data-theme="light">
+      <div class="idea__bg"><canvas class="bg" data-ribbon="light"></canvas></div>
+      <div class="idea__top">
+        <svg class="q"><use href="#quote"/></svg>
+        <p class="h1 grey" data-lines>Começamos<br>pelo que fica<br>quando tudo<br>o mais é<br>retirado</p>
+        <p class="small" data-lines>Nome do autor<br><span class="grey">Cargo, empresa</span></p>
+        <figure data-par><img class="bw" src="/media/living.webp" alt="Sala em preto e branco, no lugar do retrato do autor"></figure>
+      </div>
+      <div class="quotes" data-pin><div class="quotes__stage">
+        <svg class="q"><use href="#quote"/></svg>
+        <div class="quotes__list">
+          <p class="h3 center">Uma casa não precisa de mais coisas. Precisa das coisas certas, no lugar certo, feitas por quem entende o que está fazendo. Esse é o padrão que tentamos manter em cada projeto.</p>
+          <p class="h3 center">Passamos mais tempo tirando do que acrescentando. O que sobra tem motivo para existir, e esse motivo aparece no uso de todos os dias.</p>
+          <p class="h3 center">Se daqui a trinta anos alguém abrir a mesma janela e sentir a mesma calma, o trabalho terá valido a pena.</p>
+        </div>
+        <p class="small center quotes__by">Nome do autor<br><span class="grey">Cargo, empresa</span></p>
+        <svg class="ring cursor" viewBox="0 0 120 120" aria-hidden="true"><circle class="p" cx="60" cy="60" r="59" pathLength="1"/></svg>
+      </div></div>
+    </section>
+
+    <section class="contact" id="contact" data-theme="light">
+      <div class="contact__pin" data-pin>
+        <div class="contact__stage"><img src="/media/petals.webp" alt="Sala com cascata de vidro e jardim ao fundo"></div>
+        <div class="contact__card"><span class="word">A Coleção<small>Residências</small></span><p class="center"><span class="script">Sinta</span><span class="h2">o essencial</span></p></div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer dark" data-theme="dark">
+    <a class="small" href="#locations">Mapa</a>
+    <p class="h1 center footer__t">Aquilo que<br>só se entende<br>quando se está<br>dentro</p>
+    <div class="footer__b"><span class="grey">Estudo de interface</span><a href="#top">Voltar ao início</a><span class="grey">Imagens ilustrativas</span></div>
+  </footer>
+  <script type="module" src="/src/main.js"></script>
+</body>
+</html>

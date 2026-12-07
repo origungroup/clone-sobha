@@ -1,0 +1,8 @@
+node_modules
+dist
+.env*
+.claude/settings.local.json
+
+# documentos internos ficam fora do repositorio publico
+*.md
+!README.md
