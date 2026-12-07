@@ -1,18 +1,15 @@
-# Clone de interface
-
-Reconstrução, com código próprio, da estrutura visual e do movimento de sobha-privy-collection.com.
-Textos, marca, imagens, vídeos e mapa são provisórios. Nada foi copiado do site original.
+# Ocean Hill Residence · site
 
     npm install
     npm run dev      # http://localhost:5180
     npm run build    # gera dist/
 
+Cada envio para a main publica o site no GitHub Pages.
+
 | Arquivo | O que tem |
 | --- | --- |
-| index.html | Conteúdo e ordem das seções |
-| src/style.css | Tipografia, grade e layout (medidas em base 1440 x 900) |
-| src/main.js | Rolagem suave, seções presas, trilho horizontal, mapa, menu |
-| src/gl.js | Cenas 3D: fita, três mundos, carrossel cilíndrico |
-| public/media | Imagens e vídeos gerados no Magnific |
-
-Fontes livres no lugar das licenciadas: Gilda Display (TT Ramillas), Pinyon Script (Altesse), Figtree (TT Commons Pro).
+| index.html | Textos e ordem das seções |
+| src/style.css | Tipografia, layout e opacidade das texturas (variável --o no index.html) |
+| src/main.js | Rolagem, seções presas, rotinas, esquema da foz, menu |
+| src/gl.js | Cenas 3D: três vistas e carrossel das casas |
+| public/media | Imagens e vídeos (ilustrativos) |
