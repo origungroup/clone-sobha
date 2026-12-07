@@ -55,7 +55,7 @@ const CAMS = [[1.15, 60, 30], [1.3, 40, 20], [1.45, -190, 60], [1.6, -100, 170]]
 /* ---------- vídeos: tocam só quando visíveis ---------- */
 const vio = new IntersectionObserver(es => es.forEach(({ target: v, isIntersecting: on }) => {
   if (calm) return;
-  if (on) { if (!v.src) v.src = `/media/${v.dataset.video}.mp4`; v.play().catch(() => {}); } else v.pause();
+  if (on) { if (!v.src) v.src = `${import.meta.env.BASE_URL}media/${v.dataset.video}.mp4`; v.play().catch(() => {}); } else v.pause();
 }), { rootMargin: '10%' });
 $$('video').forEach(v => vio.observe(v));
 

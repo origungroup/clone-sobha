@@ -134,7 +134,7 @@ export class Worlds {
     this.canvas = canvas; this.r = makeRenderer(canvas, true);
     this.r.setClearColor(0, 0);
     this.scene = new THREE.Scene(); this.cam = new THREE.PerspectiveCamera(40, 1, .1, 50); this.cam.position.z = 5;
-    this.ready = Promise.all(['villa1', 'villa2', 'penthouse'].map(n => tex(`/media/${n}.webp`))).then(ts => {
+    this.ready = Promise.all(['villa1', 'villa2', 'penthouse'].map(n => tex(`${import.meta.env.BASE_URL}media/${n}.webp`))).then(ts => {
       this.m = ts.map((t, i) => { const m = new THREE.Mesh(new THREE.PlaneGeometry(1, 9 / 16, 48, 1), worldsMat(t)); m.renderOrder = i; m.material.depthTest = false; this.scene.add(m); return m; });
     });
   }
@@ -168,7 +168,7 @@ export class Carousel {
     this.scene = new THREE.Scene(); this.cam = new THREE.PerspectiveCamera(42, 1, .1, 60);
     this.g = new THREE.Group(); this.tilt = new THREE.Group(); this.tilt.add(this.g); this.scene.add(this.tilt);
     const names = ['bedroom', 'penthouse', 'petals', 'atrium', 'terrace', 'pool', 'top', 'cinema', 'gym'], R = 4;
-    this.ready = Promise.all(names.map(n => tex(`/media/${n}.webp`))).then(ts => ts.forEach((t, i) => {
+    this.ready = Promise.all(names.map(n => tex(`${import.meta.env.BASE_URL}media/${n}.webp`))).then(ts => ts.forEach((t, i) => {
       const arc = Math.PI * 2 / names.length * .74, hgt = R * arc * 9 / 16;
       const geo = new THREE.CylinderGeometry(R, R, hgt, 32, 1, true, -arc / 2, arc);
       if (t.image.width / t.image.height < 1.5) { t.repeat.y = .75; t.offset.y = .125; }
