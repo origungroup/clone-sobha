@@ -1,5 +1,5 @@
 import Lenis from 'lenis';
-import { Worlds, Carousel, clamp, mix, smooth } from './gl.js';
+import { Ribbon, Worlds, Carousel, clamp, mix, smooth } from './gl.js';
 
 const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
 const root = document.documentElement;
@@ -31,31 +31,26 @@ $$('[data-lines]').forEach(el => {
 });
 const seen = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in-view'); seen.unobserve(e.target); } }), { rootMargin: '0px 0px -12% 0px' });
 
-/* ---------- esquema da foz: mar a leste, montanha a oeste, rio no meio ---------- */
+/* ---------- mapa fictício ---------- */
 {
-  const line = (d, c, w = 1) => `<path d="${d}" fill="none" stroke="${c}" stroke-width="${w}"/>`;
-  const north = 'M690 -500C700 -200 640 0 625 160S640 380 668 452', south = 'M664 486C640 560 650 650 690 720S800 800 862 742 950 700 990 760 960 900 900 1000 900 1300 900 1500';
-  const river = 'M-600 640C-300 560 -140 640 40 570S260 600 380 520 560 500 690 468';
-  let g = `<rect x="-600" y="-500" width="2800" height="2000" fill="#24262a"/>
-    <path d="${north}L664 486${south.slice(south.indexOf('C'))}L-600 1500L-600 -500Z" fill="#050505"/>`;
-  // curvas de nível da serra
-  for (let k = 0; k < 9; k++) { const x = 150 - k * 42; g += line(`M${x + 40} -500C${x - 60} -300 ${x + 70} -120 ${x} 60S${x + 60} 320 ${x - 20} 470`, '#2f2d2a') + line(`M${x - 30} 700C${x + 50} 820 ${x - 60} 960 ${x + 10} 1100S${x} 1400 ${x} 1500`, '#2f2d2a'); }
-  // malha de ruas da Meia Praia, paralela à praia
-  for (let k = 0; k < 5; k++) { const x = 590 - k * 46; g += line(`M${x + 60} -500C${x + 70} -200 ${x + 12} 0 ${x} 160S${x + 6} 350 ${x + 14} ${470 + k * 8}`, '#35332f'); }
-  for (let k = 0; k < 16; k++) { const y = 430 - k * 52; g += line(`M390 ${y + 22}L${632 + Math.max(0, k - 6) * 5} ${y - 4}`, '#2a2825'); }
-  g += line(river, '#24262a', 30) + line(north, '#5b574f') + line(south, '#5b574f') + '<path d="M1010 560c22-26 62-20 66 8s-24 44-48 38-36-28-18-46Z" fill="#050505" stroke="#5b574f"/>';
-  $('#coast').innerHTML = g;
-  const L = [['Ocean Hill', 575, 452, -1], ['Píer Oporto', 700, 440, 1], ['Caixa d\'Aço', 925, 745, 1], ['Ilha de Porto Belo', 1040, 585, 1], ['Perequê', 560, 560, 0]];
-  $('.loc__labels').innerHTML = L.map(([t, x, y, d]) => `<circle cx="${x}" cy="${y}" r="2.5" fill="#fff"/><text x="${x + (d < 0 ? -42 : 12)}" y="${y + 4}" ${d < 0 ? 'text-anchor="end"' : ''}>${t}</text>`).join('')
-    + '<text class="big" x="470" y="200">MEIA PRAIA</text><text class="big" x="60" y="330">MATA ATLÂNTICA</text><text class="big" x="800" y="260">ATLÂNTICO</text><text x="180" y="540">Rio Perequê</text><text class="big" x="480" y="760">PORTO BELO</text>';
-  const S = [['O endereço', 'Itapema, SC', 'A foz', 'O Ocean Hill fica na margem do Rio Perequê, na Meia Praia, divisa entre Itapema e Porto Belo. Um endereço que se explica pela geografia.'],
-    ['O vizinho', 'Itapema, SC', 'Píer Oporto', 'O píer, com o Hard Rock Café, é uma parceria entre a Prefeitura de Itapema e empresas privadas. O Píer Oporto também anunciou uma passarela de 65 m sobre o rio.'],
-    ['O passeio', 'Porto Belo, SC', 'Caixa d\'Aço', 'Saindo pelo rio, a enseada do Caixa d\'Aço fica a poucos minutos de jet ski.'],
-    ['A outra margem', 'Porto Belo, SC', 'Perequê', 'Em Porto Belo, a Prefeitura e a ACIP conduzem por etapas o Masterplan do Perequê, com orla, molhes, marina e avenidas.']];
-  $('.loc__slides').innerHTML = S.map(([a, c, b, p]) => `<article><header class="small"><span>${a}</span><span>${c}</span></header><h3 class="h2">${b}</h3><p>${p}</p></article>`).join('');
+  const coast = 'M-300 1000C-120 840 40 900 150 760S330 640 420 560 520 400 600 330 690 170 780 110 900 -60 980 -220';
+  const road = d => `<path d="${d}" fill="none" stroke="#4a4a4a" stroke-width="1"/>`;
+  let roads = '';
+  for (let i = 1; i < 9; i++) roads += road(`M${-160 + i * 130} 1100C${40 + i * 120} ${880 - i * 12} ${330 + i * 95} ${690 - i * 22} ${560 + i * 92} ${400 + i * 8}S${860 + i * 70} ${60 + i * 20} ${1080 + i * 85} -200`);
+  for (let i = 0; i < 8; i++) roads += road(`M${130 + i * 105} ${770 - i * 92}C${420 + i * 90} ${830 - i * 60} ${760 + i * 60} ${720 - i * 70} ${1020} ${760 - i * 84}S1500 ${880 - i * 110} 1800 ${760 - i * 90}`);
+  $('#coast').innerHTML = `<rect x="-600" y="-500" width="2800" height="2000" fill="#000"/>${roads}
+    <path d="${coast}L-600 -300L-600 1000Z" fill="#242323"/><path d="${coast}" fill="none" stroke="#3b3b3b"/>
+    <path d="M300 300c30-40 80-30 90 10s-20 70-60 66-56-44-30-76Z" fill="#000"/><path d="M120 560c20-18 50-12 54 10s-18 34-38 30-32-26-16-40Z" fill="#000"/>`;
+  const L = [['Farol', 238, 590], ['Ilha do Norte', 345, 338], ['Marina', 486, 520], ['Praia Longa', 640, 338], ['Mirante', 742, 420], ['Jardim Botânico', 560, 690], ['Aeroporto', 420, 850]];
+  $('.loc__labels').innerHTML = L.map(([t, x, y]) => `<circle cx="${x}" cy="${y}" r="2.5" fill="#fff"/><text x="${x + 10}" y="${y + 4}">${t}</text>`).join('') + '<text class="big" x="760" y="560">CENTRO</text><text class="big" x="900" y="90">NORTE</text>';
+  const S = [['Casas', 'Enseada', 'Entre a areia e a mata, em ruas sem saída. O mar fica a uma caminhada curta, e a manhã começa pelo jardim.'],
+    ['Coberturas', 'Marina', 'De frente para os barcos, nos últimos andares. A cidade fica perto o bastante para ser usada e longe o bastante para não ser ouvida.'],
+    ['Mansões', 'Mirante', 'No ponto mais alto do percurso, com terreno para recuar a casa e deixar a vista em primeiro plano.'],
+    ['Casas', 'Praia Longa', 'Uma faixa de areia aberta e um bairro que vive o ano inteiro, com tudo o que a semana pede a poucos minutos.']];
+  $('.loc__slides').innerHTML = S.map(([a, b, p]) => `<article><header class="small"><span>${a}</span><span>${b}</span></header><h3 class="h2">${b}</h3><p>${p}</p></article>`).join('');
 }
-const PINS = [[575, 452], [700, 440], [925, 745], [560, 560]];
-const CAMS = [[1.35, -30, 20], [1.6, -90, 30], [1.15, -120, -90], [1.45, -10, -60]];
+const PINS = [[455, 560], [486, 520], [742, 420], [640, 338]];
+const CAMS = [[1.15, 60, 30], [1.3, 40, 20], [1.45, -190, 60], [1.6, -100, 170]];
 
 /* ---------- vídeos: tocam só quando visíveis ---------- */
 const vio = new IntersectionObserver(es => es.forEach(({ target: v, isIntersecting: on }) => {
@@ -65,7 +60,7 @@ const vio = new IntersectionObserver(es => es.forEach(({ target: v, isIntersecti
 $$('video').forEach(v => vio.observe(v));
 
 /* ---------- cenas ---------- */
-const texs = $$('.tex i');
+const ribbons = Object.fromEntries($$('[data-ribbon]').map(c => [c.dataset.ribbon, new Ribbon(c)]));
 const worlds = new Worlds($('.worlds__stage canvas')), carousel = new Carousel($('.select__stage canvas'));
 
 const lenis = new Lenis({ lerp: calm ? 1 : .075, wheelMultiplier: .9, smoothWheel: !calm });
@@ -77,7 +72,7 @@ const near = r => r.bottom > -VH * .2 && r.top < VH * 1.2;
 const pin = el => { const r = el.getBoundingClientRect(); return { r, p: clamp(-r.top / Math.max(1, r.height - VH)), on: near(r) }; };
 const E = { trio: $('.trio'), worlds: $('.worlds__pin'), tenets: $('.tenets__pin'), rail: $('.rail__pin'), select: $('.select'), loc: $('.loc__pin'), quotes: $('.quotes'), contact: $('.contact__pin'), hero: $('.hero'), under: $('.under') };
 const pars = $$('[data-par]').map(f => ({ f, i: $('img', f) })), hpars = $$('[data-hpar]').map(f => ({ f, i: $('img', f) })), slides = $$('[data-slide]');
-const track = $('.rail__track'), reel = $('.reel'), names = $$('.worlds__names span'), arts = $$('.loc__slides article'), bars = $$('.loc__bars i'), qs = $$('.quotes__list > div'), homes = $$('.homes article'), wtx = $$('.worlds__txt p');
+const track = $('.rail__track'), reel = $('.reel'), names = $$('.worlds__names span'), arts = $$('.loc__slides article'), bars = $$('.loc__bars i'), qs = $$('.quotes__list p');
 const themed = $$('main section[data-theme], footer');
 const T = (el, s) => { el.style.transform = s; }, O = (el, o) => { el.style.opacity = o; el.style.visibility = o < .005 ? 'hidden' : 'visible'; };
 
@@ -96,9 +91,9 @@ function frame(ms) {
   for (const s of themed) { const r = s.getBoundingClientRect(); if (r.top <= 36 && r.bottom > 36) th = s.dataset.theme; }
   const hd = $('.header'); if (hd.dataset.theme !== th) hd.dataset.theme = th;
 
-  if (y < VH * 1.1) T($('.hero__title'), `translateY(${-y * .08}px)`);
-  // a areia desliza um pouco mais devagar que a página
-  for (const i of texs) { const r = i.parentElement.getBoundingClientRect(); if (near(r)) i.style.setProperty('--ty', `${clamp(r.top / (r.height + VH), -1, 1) * 7}%`); }
+  if (y < VH * 1.1) { ribbons.hero.render(t); T($('.hero__title'), `translateY(${-y * .08}px)`); }
+  if (root.classList.contains('menu-open')) ribbons.menu.render(t);
+  for (const k of ['still', 'veil', 'light']) if (near(ribbons[k].canvas.getBoundingClientRect())) ribbons[k].render(0);
 
   for (const { f, i } of pars) { const r = f.getBoundingClientRect(); if (near(r)) T(i, `translateY(${(clamp((r.top + r.height) / (VH + r.height)) - .5) * 12}%) scale(1.14)`); }
   for (const s of slides) { const r = s.parentElement.getBoundingClientRect(); if (near(r)) T(s, `translateY(${(r.top / VH) * -20 * (s.dataset.slide === '-1' ? -1 : 1)}%)`); }
@@ -116,7 +111,7 @@ function frame(ms) {
     const up = smooth(0, .2, p); T($('.worlds__title'), `translateY(${-up * 36}vh)`); O($('.worlds__title'), 1 - smooth(.17, .25, p));
     const hud = $('.worlds__hud'); O(hud, smooth(.28, .34, p)); hud.style.setProperty('--p', smooth(.3, 1, p));
     const k = p < .55 ? 0 : p < .79 ? 1 : 2, b = $('b', hud); if (b.textContent !== String(k + 1)) b.textContent = k + 1;
-    [[.3, .5], [.56, .74], [.8, 2]].forEach(([a, z], i) => { const i1 = smooth(a, a + .06, p), o1 = smooth(z, z + .05, p); T(names[i], `translateY(${(1 - i1) * 140 - o1 * 140}%)`); O(names[i], i1 * (1 - o1)); O(wtx[i], i1 * (1 - o1)); });
+    [[.3, .5], [.56, .74], [.8, 2]].forEach(([a, z], i) => { const i1 = smooth(a, a + .06, p), o1 = smooth(z, z + .05, p); T(names[i], `translateY(${(1 - i1) * 140 - o1 * 140}%)`); O(names[i], i1 * (1 - o1)); });
   } }
   { const { p, on } = pin(E.tenets); if (on) { // cartão sobe em 1/3 da largura e abre até virar a página
     const g = smooth(.42, .92, p), s = mix(desk.matches ? 1 / 3 : .8, 1, g), c = $('.card');
@@ -128,11 +123,7 @@ function frame(ms) {
     for (const { f, i } of hpars) { const q = f.getBoundingClientRect(); if (q.right > -50 && q.left < VW + 50) T(i, `translateX(${(clamp((q.left + q.width) / (VW + q.width)) - .5) * -14}%) scale(1.16)`); }
     const q = reel.getBoundingClientRect(), k = reel.firstElementChild; if (q.right > 0 && q.left < VW) T(k, `translateY(${-(k.offsetHeight - VH) * clamp((VW - q.left) / (VW + q.width))}px)`);
   } }
-  { const { p, on } = pin(E.select); if (on) { // cada parada do carrossel é uma casa
-    const n = homes.length, q = Math.min(p * n, n - .001), i = Math.floor(q), f = i + smooth(.72, 1, q - i) * (i < n - 1 ? 1 : 0);
-    carousel.render(f, p); const k = Math.round(f);
-    homes.forEach((h, j) => h.classList.toggle('on', j === k)); const c = $('.select__n'), tx = `${k + 1} / ${n}`; if (c.textContent !== tx) c.textContent = tx;
-  } }
+  { const r = E.select.getBoundingClientRect(); if (near(r)) carousel.render(clamp((VH - r.top) / (r.height + VH)), t, calm ? 0 : lenis.velocity); }
   { const { p, on } = pin(E.loc); if (on) {
     O($('.loc__title'), 1 - smooth(.04, .14, p));
     const q = clamp((p - .3) / .7) * 4, i = Math.min(3, Math.floor(q)), f = smooth(0, .35, q - i), a = CAMS[Math.max(0, i - 1)], b = CAMS[i], z0 = smooth(0, .25, p);

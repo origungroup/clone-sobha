@@ -5,116 +5,113 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="robots" content="noindex">
   <meta name="theme-color" content="#1a1919">
-  <meta name="description" content="Ocean Hill Residence. Duas torres na foz do Rio Perequê, desenhadas a partir da rotina de quem vai morar nelas. Meia Praia, Itapema, SC.">
-  <title>Ocean Hill Residence · Meia Praia, Itapema</title>
+  <title>A Coleção · Estudo de interface</title>
   <link rel="stylesheet" href="/src/style.css">
 </head>
 <body>
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+    <symbol id="mark" viewBox="0 0 60 30">
+      <path d="M2 15C2 6 10 1 19 1c-7 3-10 8-10 14s3 11 10 14C10 29 2 24 2 15Z"/>
+      <path d="M58 15c0 9-8 14-17 14 7-3 10-8 10-14S48 4 41 1c9 0 17 5 17 14Z"/>
+      <path d="M17 22C25 22 27 3 43 4 34 8 32 26 17 22Z"/>
+    </symbol>
+    <symbol id="quote" viewBox="0 0 47 40"><path d="M20 3C10 8 7 15 7 20a10 10 0 1 1-6 9C1 15 8 5 19 0ZM46 3c-10 5-13 12-13 17a10 10 0 1 1-6 9C27 15 34 5 45 0Z"/></symbol>
+  </svg>
+
   <div class="preloader" aria-hidden="true">
-    <div class="preloader__mark"><span class="word">Ocean Hill</span><span class="word fill">Ocean Hill</span></div>
+    <div class="preloader__mark"><svg><use href="#mark"/></svg><svg class="fill"><use href="#mark"/></svg></div>
     <i class="preloader__bar"></i><span class="preloader__num">0</span>
   </div>
 
   <header class="header" data-theme="dark">
     <button class="header__menu" aria-expanded="false" aria-controls="menu"><i></i><span>Menu</span></button>
-    <a class="header__logo" href="#top" aria-label="Ocean Hill Residence, voltar ao início"><span class="word">Ocean Hill<small>Residence</small></span></a>
-    <a class="header__map" href="#lugar">O lugar</a>
+    <a class="header__logo" href="#top" aria-label="Voltar ao início">
+      <span class="word">A Coleção<small>Residências</small></span>
+      <svg class="sym" aria-hidden="true"><use href="#mark"/></svg>
+    </a>
+    <a class="header__map" href="#locations">Mapa</a>
   </header>
 
   <div class="menu" id="menu" inert>
-    <div class="tex sand-dark" style="--o:.5"><i></i></div>
+    <canvas class="bg" data-ribbon="menu"></canvas>
     <nav aria-label="Capítulos">
-      <a href="#projeto"><small>Capítulo 1</small>O projeto</a>
-      <a href="#vistas"><small>Capítulo 2</small>As vistas</a>
-      <a href="#rotinas"><small>Capítulo 3</small>As rotinas</a>
-      <a href="#casas"><small>Capítulo 4</small>As casas</a>
-      <a href="#lugar"><small>Capítulo 5</small>O lugar</a>
-      <a href="#luxo"><small>Capítulo 6</small>O luxo</a>
+      <a href="#about"><small>Capítulo 1</small>Sobre</a>
+      <a href="#collection"><small>Capítulo 2</small>Coleção</a>
+      <a href="#tenets"><small>Capítulo 3</small>Princípios</a>
+      <a href="#selection"><small>Capítulo 4</small>Seleção</a>
+      <a href="#locations"><small>Capítulo 5</small>Lugares</a>
+      <a href="#the-idea"><small>Capítulo 6</small>A ideia</a>
     </nav>
   </div>
 
   <main id="top">
     <div class="under">
-      <!-- Abertura: onde é e o que é -->
       <section class="hero" data-theme="dark">
-        <div class="tex sand-dark drift" style="--o:.46"><i></i></div>
-        <div class="hero__title">
-          <h1 class="h0" data-chars>Ocean Hill</h1>
-          <p class="script" data-chars>Arquitetura que resolve a vida</p>
-          <p class="small" data-lines>Meia Praia, Itapema. Entre o rio e o mar.</p>
-        </div>
-        <a class="hero__down" href="#projeto" aria-label="Conhecer o projeto"><svg viewBox="0 0 14 14"><path d="M7 1v12M2 8l5 5 5-5"/></svg></a>
-        <a class="mapcard" href="#vistas"><img src="/media/rio.webp" alt=""><b class="h3">Três vistas</b><span class="small">Mar, rio<br>e montanha</span></a>
+        <canvas class="bg" data-ribbon="hero"></canvas>
+        <h1 class="hero__title"><span class="script" data-chars>O gesto</span><span class="h1" data-chars>do essencial</span></h1>
+        <a class="hero__down" href="#about" aria-label="Rolar para a próxima seção"><svg viewBox="0 0 14 14"><path d="M7 1v12M2 8l5 5 5-5"/></svg></a>
+        <a class="mapcard" href="#locations"><svg viewBox="430 170 480 286" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><use href="#coast"/></svg><b class="h3">Mapa</b><span class="small">Abrir<br>o mapa</span></a>
       </section>
 
-      <!-- Conceito: a pergunta que deu origem ao projeto -->
-      <section class="about light" id="projeto" data-theme="light">
-        <div class="tex sand-light" style="--o:.2"><i></i></div>
-        <p class="small center" data-lines>Antes de desenhar,<br>uma pergunta</p>
-        <h2 class="h2 center about__h" data-chars>O que acontece aqui<br>num dia comum?</h2>
-        <div class="trio"><div class="trio__stage">
-          <figure class="trio__side l"><img src="/media/living.webp" alt="Sala de estar com luz da manhã"></figure>
-          <figure class="trio__main"><img src="/media/dining.webp" alt="Mesa de jantar ao lado de uma janela"></figure>
-          <figure class="trio__side r"><img src="/media/pranchas.webp" alt="Hall com pranchas e lava-pés"></figure>
-        </div></div>
+      <section class="about light" id="about" data-theme="light">
+        <p class="small center" data-lines>Uma seleção pequena<br>e cuidadosa</p>
+        <h2 class="h2 center about__h" data-chars>de casas feitas<br>para durar</h2>
+        <div class="trio" data-pin>
+          <div class="trio__stage">
+            <figure class="trio__side l"><img src="/media/living.webp" alt="Sala de pé-direito duplo com luz do mar"></figure>
+            <figure class="trio__main"><img src="/media/hall.webp" alt="Salão de jantar com teto abobadado"></figure>
+            <figure class="trio__side r"><img src="/media/dining.webp" alt="Sala de jantar voltada para o jardim"></figure>
+          </div>
+        </div>
         <div class="lux">
-          <p class="h1 lux__t" data-lines>Alguém recebe<br>a família. Alguém<br>volta da praia.<br>Alguém quer<br><span class="script">silêncio</span></p>
-          <figure class="lux__r" data-par><img src="/media/penthouse.webp" alt="Sala com vista aberta"></figure>
-          <figure class="lux__l" data-par><img src="/media/candle.webp" alt="Velas acesas na sala"></figure>
-          <p class="lux__p" data-lines>Cada resposta virou uma decisão<br>de projeto. Esse método tem nome:<br>Arquitetura Integrativa. Cada rotina<br>tem o seu lugar, e uma não<br>atrapalha a outra.</p>
+          <p class="h1 lux__t" data-lines>Há casas que<br>se visitam e casas<br>que se <span class="script">habitam</span><br>por inteiro</p>
+          <figure class="lux__r" data-par><img src="/media/salon.webp" alt="Salão alto com painéis de ônix"></figure>
+          <figure class="lux__l" data-par><img src="/media/grass.webp" alt="Detalhe de mesa com flores e capim"></figure>
         </div>
       </section>
     </div>
 
-    <!-- O momento que não se repete -->
     <section class="merit dark" data-theme="dark">
-      <div class="merit__bg" data-slide><video data-video="nevoa" poster="/media/nevoa.webp" muted playsinline preload="none"></video></div>
-      <div class="merit__c" data-slide="-1"><h2 class="h2 center">Esta manhã acontece<br>uma vez só</h2></div>
+      <div class="merit__bg" data-slide><video data-video="top" poster="/media/top.webp" muted loop playsinline preload="none"></video></div>
+      <div class="merit__c" data-slide="-1"><h2 class="h2 center">Um lugar<br>merecido</h2></div>
     </section>
 
     <section class="sens black" data-theme="dark">
-      <div class="tex sand-dark" style="--o:.42"><i></i></div>
-      <h2 class="h1 sand sens__t" data-lines>Os dias<br>se repetem.<br>O lugar onde<br>eles acontecem,<br>não</h2>
+      <canvas class="bg" data-ribbon="still"></canvas>
+      <h2 class="h1 grey sens__t" data-lines>A sensação<br>chega antes<br>da palavra.<br>O resto é<br>silêncio</h2>
       <div class="sens__row">
-        <figure data-par><img src="/media/jet.webp" alt="Saída do rio para o mar ao amanhecer"></figure>
-        <p data-lines>A névoa que abre sobre o rio.<br>A primeira luz no mar.<br>O café antes de a casa acordar.<br>Há momentos que não<br>têm segunda via.</p>
+        <figure data-par><img src="/media/penthouse.webp" alt="Sala alta com vista para o mar"></figure>
+        <p data-lines>Luz, proporção<br>e matéria. Três decisões<br>que se percebem<br>sem explicação.</p>
       </div>
     </section>
 
-    <section class="sublime dark" data-theme="dark">
-      <div class="tex sand-dark" style="--o:.38"><i></i></div>
-      <p class="script center" data-chars>três vistas</p>
+    <section class="sublime dark" id="sublime" data-theme="dark">
+      <canvas class="bg" data-ribbon="veil"></canvas>
+      <p class="script center" data-chars>essencial</p>
     </section>
 
-    <!-- Lugar: mar, rio e montanha -->
-    <section class="worlds black" id="vistas" data-theme="dark">
-      <p class="center worlds__intro" data-lines>O mar à frente, o rio ao lado, a montanha a oeste.<br>A Ocean Tower se volta para o oceano.<br>A Hill Tower, para as montanhas da Mata Atlântica.</p>
+    <section class="worlds black" id="collection" data-theme="dark">
+      <p class="center worlds__intro" data-lines>Três maneiras de morar, reunidas por um mesmo cuidado.<br>Cada uma responde a um terreno, a uma luz<br>e a um ritmo de vida.</p>
       <div class="worlds__pin" data-pin>
         <div class="worlds__stage">
-          <div class="tex sand-dark" style="--o:.3"><i></i></div>
           <canvas class="bg"></canvas>
-          <h2 class="worlds__title"><span class="script">Um lugar,</span><span class="h0">três vistas</span></h2>
+          <h2 class="worlds__title"><span class="script">Os três</span><span class="h0">mundos</span></h2>
           <div class="worlds__hud">
             <svg class="ring" viewBox="0 0 120 120"><circle cx="60" cy="60" r="59"/><circle class="p" cx="60" cy="60" r="59" pathLength="1"/></svg><b>1</b>
-            <div class="worlds__txt">
-              <p class="center">O sol nasce sobre o Atlântico, com a baía<br>e a Ilha de Porto Belo no horizonte.</p>
-              <p class="center">O Rio Perequê corre ao lado<br>e encontra o mar logo adiante.</p>
-              <p class="center">No fim da tarde, o sol baixa<br>atrás da Mata Atlântica.</p>
-            </div>
+            <p class="h3 center">A Coleção<br>Residências</p>
           </div>
-          <div class="worlds__names h0"><span>Mar</span><span>Rio</span><span>Montanha</span></div>
+          <div class="worlds__names h0" aria-hidden="true"><span>Casas</span><span>Mansões</span><span>Coberturas</span></div>
         </div>
       </div>
     </section>
 
-    <!-- Rotinas -->
-    <section class="tenets" id="rotinas" data-theme="light">
+    <section class="tenets" id="tenets" data-theme="light">
       <div class="tenets__pin" data-pin>
         <div class="tenets__stage">
-          <img class="tenets__bg" src="/media/petals.webp" alt="Sala de pé-direito alto aberta para o jardim">
+          <img class="tenets__bg" src="/media/atrium.webp" alt="Átrio de mármore com lustre central">
           <div class="card">
-            <h2 class="card__t">Oito rotinas</h2>
-            <p class="card__p">Receber, trabalhar, descansar, estar a sós, chegar, cuidar, ir ao mar, passar o inverno. Oito situações da vida real, no mesmo endereço.</p>
+            <h2 class="card__t">Princípios</h2>
+            <p class="card__p">Seis ideias orientam cada projeto da coleção. Elas aparecem na planta, no material e na forma como o dia acontece dentro de casa.</p>
           </div>
         </div>
       </div>
@@ -122,142 +119,123 @@
 
     <section class="rail light" data-theme="light">
       <div class="rail__pin" data-pin>
-        <div class="rail__stage"><div class="tex sand-light" style="--o:.2"><i></i></div><div class="rail__track">
+        <div class="rail__stage"><div class="rail__track">
 
           <article class="it" style="--iw:1440">
-            <figure class="a" style="--x:300;--y:262;--w:720;--h:480" data-hpar><img src="/media/gourmet.webp" alt="Cozinha gourmet com mesa posta e janela para o rio"></figure>
-            <h3 class="a t" style="--x:76;--y:84"><span class="script sand">Receber</span><span class="h1 in">à beira do rio</span></h3>
-            <p class="a" style="--x:1050;--y:600;--w:190">Quem recebe a família tem seis cozinhas gourmet de frente para o Rio Perequê. Quem faz festa tem um salão acústico, com palco e hall de isolamento.</p>
+            <figure class="a" style="--x:300;--y:210;--w:720;--h:480"><video data-video="villa1" poster="/media/villa1.webp" muted loop playsinline preload="none"></video><span class="t dup" aria-hidden="true"><span class="script">Grandes</span><span class="h1 in">espaços</span></span></figure>
+            <h3 class="a t" style="--x:76;--y:150"><span class="script grey">Grandes</span><span class="h1 in">espaços</span></h3>
+            <p class="a" style="--x:1050;--y:470;--w:170">O espaço é a primeira forma de conforto. Salas altas, passagens largas e janelas que enquadram a paisagem dão ao corpo tempo para chegar.</p>
           </article>
-          <figure class="it full" style="--iw:1385" data-hpar><img src="/media/bedroom.webp" alt="Suíte com janela ampla"></figure>
+          <figure class="it full" style="--iw:1385" data-hpar><img src="/media/bedroom.webp" alt="Suíte com vista para a costa"></figure>
 
           <article class="it" style="--iw:960">
-            <h3 class="a t c" style="--x:240;--y:190;--w:480"><span class="script sand">Trabalhar</span><span class="h1">perto de casa</span></h3>
-            <p class="a c" style="--x:265;--y:455;--w:430">Coworking com nove mesas, duas salas de reunião<br>e um estúdio de gravação, a um elevador da porta.</p>
-            <figure class="a" style="--x:240;--y:552;--w:480;--h:288" data-hpar><img src="/media/coworking.webp" alt="Coworking com mesas e sala de reunião"></figure>
+            <h3 class="a t c" style="--x:240;--y:190;--w:480"><span class="script grey">Vistas</span><span class="h1">abertas</span></h3>
+            <p class="a c" style="--x:265;--y:465;--w:430">O horizonte entra na planta como mais um ambiente,<br>presente da manhã à noite.</p>
+            <figure class="a" style="--x:240;--y:552;--w:480;--h:288" data-hpar><img src="/media/terrace.webp" alt="Terraço com piscina e horizonte"></figure>
           </article>
-          <figure class="it full" style="--iw:831" data-hpar><img src="/media/grass.webp" alt="Mesa no jardim com flores"></figure>
+          <figure class="it full" style="--iw:831" data-hpar><img src="/media/closet.webp" alt="Closet iluminado ao anoitecer"></figure>
 
           <article class="it" style="--iw:1560">
-            <figure class="a" style="--x:360;--y:180;--w:264;--h:359" data-hpar><img src="/media/pranchas.webp" alt="Hall de banhistas com pranchas"></figure>
-            <figure class="a" style="--x:634;--y:180;--w:264;--h:359" data-hpar><img src="/media/bicicletas.webp" alt="Bicicletário com oficina"></figure>
-            <figure class="a" style="--x:907;--y:180;--w:264;--h:359"><video data-video="greens" poster="/media/greens.webp" muted loop playsinline preload="none"></video></figure>
-            <p class="a" style="--x:1200;--y:180;--w:180">Quem volta da praia tem o seu hall, com lava-pés. Quem chega de viagem encontra o concierge, 24 horas. A mudança usa outro caminho.</p>
-            <h3 class="a t c" style="--x:30;--y:690;--w:1440"><span class="script sand">Chegar</span><span class="h1">cada um pelo seu caminho</span></h3>
+            <figure class="a" style="--x:360;--y:180;--w:264;--h:359"><video data-video="greens" poster="/media/greens.webp" muted loop playsinline preload="none"></video></figure>
+            <figure class="a" style="--x:634;--y:180;--w:264;--h:359"><video data-video="candle" poster="/media/candle.webp" muted loop playsinline preload="none"></video></figure>
+            <figure class="a" style="--x:907;--y:180;--w:264;--h:359" data-hpar><img src="/media/grass.webp" alt="Capim e flores brancas"></figure>
+            <p class="a" style="--x:1200;--y:180;--w:170">O acabamento se mede de perto: no encontro de duas pedras, no peso de uma porta, no som do piso.</p>
+            <h3 class="a t c" style="--x:30;--y:690;--w:1440"><span class="script grey in2">Cuidado</span><span class="h1 in">em cada detalhe</span></h3>
           </article>
-          <figure class="it full" style="--iw:1385" data-hpar><img src="/media/gym.webp" alt="Academia com luz natural"></figure>
+          <figure class="it full" style="--iw:1385" data-hpar><img src="/media/pool.webp" alt="Piscina sob pergolado de madeira"></figure>
 
           <article class="it" style="--iw:2010">
-            <p class="a h3" style="--x:120;--y:150;--w:340">O lazer foi pensado pela posição do sol. De manhã, uma piscina com prainha rasa. À tarde, outra, com raia para nadar.</p>
-            <figure class="a" style="--x:570;--y:150;--w:595;--h:436" data-hpar><img src="/media/terrace.webp" alt="Piscina sob o sol da manhã"></figure>
-            <figure class="a" style="--x:1175;--y:150;--w:595;--h:436" data-hpar><img src="/media/pool.webp" alt="Piscina com sombra de pergolado à tarde"></figure>
-            <h3 class="a t c" style="--x:570;--y:560;--w:1200"><span class="script sand">Descansar</span><span class="h1">com o sol do dia</span></h3>
-            <p class="a c" style="--x:570;--y:790;--w:1200">385 m² de piscinas e espelho d'água, num pavimento inteiro de lazer.</p>
+            <p class="a h3" style="--x:120;--y:150;--w:330">O que costuma ficar longe fica perto: nadar, treinar, ver um filme, receber os amigos sem sair de casa.</p>
+            <figure class="a" style="--x:570;--y:150;--w:595;--h:436" data-hpar><img src="/media/cinema.webp" alt="Sala de cinema privativa"></figure>
+            <figure class="a" style="--x:1175;--y:150;--w:595;--h:436" data-hpar><img src="/media/gym.webp" alt="Academia privativa"></figure>
+            <h3 class="a t c" style="--x:570;--y:530;--w:1200"><span class="script grey">Lazer</span><span class="h1">dentro de casa</span></h3>
           </article>
-          <figure class="it full" style="--iw:831" data-hpar><img src="/media/maos.webp" alt="Mão de uma pessoa idosa segurando a de uma criança"></figure>
+          <figure class="it full" style="--iw:831" data-hpar><img src="/media/plate.webp" alt="Prato servido em cerâmica escura"></figure>
 
           <article class="it" style="--iw:1320">
-            <figure class="a" style="--x:150;--y:100;--w:240;--h:300" data-hpar><img src="/media/brinquedoteca.webp" alt="Brinquedoteca aberta para o ambiente ao lado"></figure>
-            <figure class="a" style="--x:930;--y:542;--w:240;--h:300"><video data-video="candle" poster="/media/candle.webp" muted loop playsinline preload="none"></video></figure>
-            <h3 class="a t c" style="--x:260;--y:370;--w:800"><span class="script sand">Cuidar</span><span class="h1">de quem importa</span></h3>
-            <p class="a" style="--x:150;--y:690;--w:260">Consultório no condomínio e elevador para maca em cada torre. A brinquedoteca abre para o salão de festas: adultos e crianças celebram lado a lado.</p>
+            <figure class="a" style="--x:240;--y:180;--w:240;--h:239" data-hpar><img src="/media/wine.webp" alt="Espumante servido em taça"></figure>
+            <figure class="a" style="--x:960;--y:80;--w:240;--h:239" data-hpar><img src="/media/valet.webp" alt="Porta de carro sendo aberta"></figure>
+            <figure class="a" style="--x:600;--y:542;--w:240;--h:329" data-hpar><img src="/media/candle.webp" alt="Velas acesas sobre mármore"></figure>
+            <h3 class="a t c" style="--x:360;--y:370;--w:600"><span class="script grey">Serviço</span><span class="h1">discreto</span></h3>
+            <p class="a" style="--x:30;--y:733;--w:170">Alguém já pensou nisso antes de você pedir. O melhor serviço quase não se vê.</p>
           </article>
           <article class="it full" style="--iw:1365">
             <video data-video="sunset" poster="/media/sunset.webp" muted loop playsinline preload="none"></video>
-            <h3 class="t c over white"><span class="script">Estar</span><span class="h1">a sós</span></h3>
-            <p class="foot white">Cada torre tem o seu hall. Na Ocean Tower, são duas casas por andar.</p>
+            <h3 class="t c over white"><span class="script">Tempo</span><span class="h1">a sós</span></h3>
           </article>
 
           <article class="it" style="--iw:1410">
-            <h3 class="a t" style="--x:100;--y:130"><span class="script sand">Ir ao mar</span><span class="h1">pelo rio</span></h3>
-            <p class="a h3" style="--x:120;--y:400;--w:360">O projeto prevê garagem náutica e atracadouro no Rio Perequê. A semana ganha mar, não só a temporada.</p>
-            <div class="a reel" style="--x:620;--y:0;--w:720;--h:900"><div>
-              <img src="/media/jet.webp" alt="Saída de jet ski pelo rio"><img src="/media/rio.webp" alt="Foz do rio entre a mata e o mar"><img src="/media/mar.webp" alt="Atlântico ao amanhecer">
+            <p class="a h3" style="--x:120;--y:210;--w:330">Estar a sós também é um projeto. Cada casa guarda um lugar onde o dia diminui de volume.</p>
+            <div class="a reel" style="--x:570;--y:0;--w:720;--h:900"><div>
+              <img src="/media/terrace.webp" alt="Terraço voltado para o mar"><img src="/media/petals.webp" alt="Sala com cascata de vidro"><img src="/media/penthouse.webp" alt="Sala com vista panorâmica">
             </div></div>
           </article>
           <article class="it full last" style="--iw:1440">
-            <img src="/media/fogo.webp" alt="Terraço com praça de fogo acesa ao anoitecer">
-            <h3 class="t c mid white"><span class="script">Passar</span><span class="h1">o inverno</span></h3>
-            <p class="foot white">Em julho, a praça de fogo acesa, o salão de inverno e o boulevard coberto com aquecedores.</p>
+            <video data-video="dusk" poster="/media/dusk.webp" muted loop playsinline preload="none"></video>
+            <h3 class="t c mid white"><span class="script">Acima</span><span class="h1">do horizonte</span></h3>
+            <p class="foot white">Onde a cidade termina e a noite começa.</p>
           </article>
         </div></div>
       </div>
     </section>
 
-    <!-- Casas: um modo de morar para cada família -->
-    <section class="select dark" id="casas" data-theme="dark">
-      <div class="select__stage">
-        <div class="tex sand-dark" style="--o:.34"><i></i></div>
-        <canvas class="bg"></canvas>
-        <div class="select__head"><h2 class="h3">Cada planta tem um nome<br>porque responde a uma<br>forma de viver</h2><span class="select__n">1 / 7</span></div>
-        <div class="homes">
-          <article><h3 class="script">Casa Itália</h3><p class="h3">Para quem vive em volta da cozinha</p><p class="small half">Hill Tower · 154,85 m² · 3 suítes</p></article>
-          <article><h3 class="script">Casa do Chef</h3><p class="h3">Para quem recebe, com mesa para doze</p><p class="small half">Hill Tower · 195,17 m² · 4 suítes</p></article>
-          <article><h3 class="script">Casa do Sul</h3><p class="h3">Para quem reúne a família no churrasco</p><p class="small half">Hill Tower · 206,04 m² · 4 suítes</p></article>
-          <article><h3 class="script">Casa Alemã</h3><p class="h3">Para quem quer suítes amplas e varanda</p><p class="small half">Ocean Tower · 217,07 m² · 4 suítes</p></article>
-          <article><h3 class="script">Casa Brasil</h3><p class="h3">Para a família que muda, e a planta com ela</p><p class="small half">Ocean Tower · 212,83 m² · 4 suítes, ou 3 e home office</p></article>
-          <article><h3 class="script">Mansão suspensa</h3><p class="h3">O casal tem o seu corredor. Os hóspedes, o deles</p><p class="small half">401,21 m² na Hill · 429,90 m² na Ocean · 6 ou 7 suítes</p></article>
-          <article><h3 class="script">Penthouse</h3><p class="h3">Dois pavimentos no alto de cada torre</p><p class="small half">De 265,69 m² a 437,39 m² · 4 a 6 suítes</p></article>
-        </div>
+    <section class="select dark" id="selection" data-theme="dark">
+      <div class="select__stage"><canvas class="bg"></canvas>
+        <div class="select__t"><h2 class="script" data-chars>Escolhidas</h2><p class="small center half">Poucas o bastante<br>para contar nos dedos</p></div>
+      </div>
+      <div class="select__texts">
+        <p class="h3 half" data-lines>Cada casa passa<br>por uma pergunta<br>simples: alguém<br>gostaria de<br>envelhecer aqui?<br>Só ficam as que<br>respondem sim</p>
+        <p class="h3 half" data-lines>O resultado é<br>uma coleção curta,<br>feita para quem<br>prefere ficar<br>a colecionar</p>
       </div>
     </section>
 
-    <!-- O lugar e o entorno -->
-    <section class="loc black" id="lugar" data-theme="dark">
+    <section class="loc black" id="locations" data-theme="dark">
       <div class="loc__pin" data-pin>
         <div class="loc__stage">
-          <svg class="loc__map" viewBox="0 0 1440 900" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Esquema ilustrativo da foz do Rio Perequê, sem escala">
-            <g class="loc__cam"><g id="coast"></g><g class="loc__labels"></g><g class="loc__pinmark"><circle r="30"/><circle class="d" r="2.5"/></g></g>
+          <svg class="loc__map" viewBox="0 0 1440 900" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Mapa ilustrativo de um litoral fictício">
+            <defs><g id="coast"></g></defs>
+            <g class="loc__cam"><use href="#coast"/><g class="loc__labels"></g><g class="loc__pinmark"><circle r="30"/><circle class="d" r="2.5"/></g></g>
           </svg>
-          <h2 class="loc__title"><span class="script">Onde o rio</span><span class="h0">encontra o mar</span></h2>
+          <h2 class="loc__title"><span class="script">Nossos</span><span class="h0">lugares</span></h2>
           <div class="loc__card">
             <div class="loc__slides"></div><div class="loc__bars"><i></i><i></i><i></i><i></i></div>
           </div>
-          <p class="loc__note half">Esquema ilustrativo, sem escala.</p>
         </div>
       </div>
     </section>
 
-    <!-- O que acreditamos por luxo -->
-    <section class="idea light" id="luxo" data-theme="light">
-      <div class="tex sand-light" style="--o:.24"><i></i></div>
+    <section class="idea light" id="the-idea" data-theme="light">
+      <div class="idea__bg"><canvas class="bg" data-ribbon="light"></canvas></div>
       <div class="idea__top">
-        <p class="small" data-lines>O que entendemos por luxo</p>
-        <p class="h1 idea__h" data-lines>O luxo<br>está no<br>verbo<br><span class="script">viver</span></p>
-        <p class="idea__p" data-lines>Uma piscina, um acabamento, uma planta<br>podem ser feitos de novo em outro lugar.<br>Os anos de uma família na foz de um rio, não.</p>
-        <figure data-par><img src="/media/nevoa-torre.webp" alt="Ocean Hill entre a névoa e o rio"></figure>
+        <svg class="q"><use href="#quote"/></svg>
+        <p class="h1 grey" data-lines>Começamos<br>pelo que fica<br>quando tudo<br>o mais é<br>retirado</p>
+        <p class="small" data-lines>Nome do autor<br><span class="grey">Cargo, empresa</span></p>
+        <figure data-par><img class="bw" src="/media/living.webp" alt="Sala em preto e branco, no lugar do retrato do autor"></figure>
       </div>
       <div class="quotes" data-pin><div class="quotes__stage">
+        <svg class="q"><use href="#quote"/></svg>
         <div class="quotes__list">
-          <div><p class="script center">O lugar</p><p class="h3 center">Uma planta pode ser desenhada de novo. Um prédio pode ser construído outra vez. A foz do Rio Perequê existe uma vez só.</p></div>
-          <div><p class="script center">O tempo</p><p class="h3 center">Todos os dias o sol nasce sobre o mar e se põe atrás da montanha. A luz de hoje é só de hoje.</p></div>
-          <div><p class="script center">A vida</p><p class="h3 center">Um dia, os filhos vão lembrar desta casa como o lugar onde cresceram.</p></div>
+          <p class="h3 center">Uma casa não precisa de mais coisas. Precisa das coisas certas, no lugar certo, feitas por quem entende o que está fazendo. Esse é o padrão que tentamos manter em cada projeto.</p>
+          <p class="h3 center">Passamos mais tempo tirando do que acrescentando. O que sobra tem motivo para existir, e esse motivo aparece no uso de todos os dias.</p>
+          <p class="h3 center">Se daqui a trinta anos alguém abrir a mesma janela e sentir a mesma calma, o trabalho terá valido a pena.</p>
         </div>
-        <p class="small center quotes__by">O que não se repete</p>
+        <p class="small center quotes__by">Nome do autor<br><span class="grey">Cargo, empresa</span></p>
         <svg class="ring cursor" viewBox="0 0 120 120" aria-hidden="true"><circle class="p" cx="60" cy="60" r="59" pathLength="1"/></svg>
       </div></div>
     </section>
 
-    <!-- Convite -->
-    <section class="contact" id="contato" data-theme="light">
+    <section class="contact" id="contact" data-theme="light">
       <div class="contact__pin" data-pin>
-        <div class="contact__stage"><img src="/media/foz.webp" alt="Ocean Hill às margens do Rio Perequê, com a cidade e o mar ao fundo"></div>
-        <div class="contact__card"><span class="word">Ocean Hill<small>Residence</small></span>
-          <p class="contact__p center">A conversa começa pela rotina da sua família. A visita à obra mostra o resto.</p>
-          <p class="center"><span class="script">Venha ver</span><span class="h3">Fale com o seu<br>corretor parceiro</span></p></div>
+        <div class="contact__stage"><img src="/media/petals.webp" alt="Sala com cascata de vidro e jardim ao fundo"></div>
+        <div class="contact__card"><span class="word">A Coleção<small>Residências</small></span><p class="center"><span class="script">Sinta</span><span class="h2">o essencial</span></p></div>
       </div>
     </section>
   </main>
 
-  <!-- Fecho e rodapé -->
   <footer class="footer dark" data-theme="dark">
-    <div class="tex sand-dark" style="--o:.4"><i></i></div>
-    <p class="h1 center footer__t">O verdadeiro luxo<br>é viver o que<br>não pode ser<br>replicado.</p>
-    <div class="footer__b">
-      <span>Incorporação: Prointi&amp;GD Empreendimentos<br>Rua 321, Meia Praia, Itapema, SC</span>
-      <a href="#top">Voltar ao início</a>
-      <span>Imagens ilustrativas. A passarela às margens do Rio Perequê <br>é obra de responsabilidade da Prefeitura de Itapema.</span>
-    </div>
+    <a class="small" href="#locations">Mapa</a>
+    <p class="h1 center footer__t">Aquilo que<br>só se entende<br>quando se está<br>dentro</p>
+    <div class="footer__b"><span class="grey">Estudo de interface</span><a href="#top">Voltar ao início</a><span class="grey">Imagens ilustrativas</span></div>
   </footer>
   <script type="module" src="/src/main.js"></script>
 </body>
